@@ -50,6 +50,6 @@ func manacher(s string) {
 		return halfLen[i*2+3] - 1
 	}
 	
-	isPalindrome(0, 0)
-	midLen(0, true)
+	_ = isPalindrome
+	_ = midLen
 }
