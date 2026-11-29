@@ -182,11 +182,11 @@ func modifyMo(a []int, queries [][]int) {
 	for qi := range m {
 		op := queries[qi][0]
 		if op == 1 {
-			l, r := queries[qi][0], queries[qi][1]
+			l, r := queries[qi][1], queries[qi][2]
 			qs = append(qs, query{l/B, r/B, l - 1, r + 1, qi - curQ, curQ})
 			curQ++
 		} else {
-			idx, val := queries[qi][0], queries[qi][1]
+			idx, val := queries[qi][1], queries[qi][2]
 			vs = append(vs, version{idx, val})
 		}
 	}
