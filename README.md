@@ -151,8 +151,12 @@ codeforces 题单 与 Python/C++ 部分模板见 [codeforces-classification](htt
   - [二分图染色](https://github.com/Youyu-eyes/algorithm_go/blob/master/graph/bipartite.go)
   - 欧拉路径/回路
     - Hierholzer
-  - 连通分量
-    - Tarjan
+  - 连通度相关
+    - 强连通分量
+    - 双连通分量
+    - 割点与桥
+    - 圆方树
+    - 点/边联通分量
   - [最小生成树](https://github.com/Youyu-eyes/algorithm_go/blob/master/graph/minimum_spanning_tree.go)
   - 网络流
     - [笔记·建图技巧](https://leetcode.cn/discuss/post/4047241/xiao-bai-bi-ji-wang-luo-liu-jian-tu-xi-j-6169/)
@@ -166,12 +170,14 @@ codeforces 题单 与 Python/C++ 部分模板见 [codeforces-classification](htt
       - [带权二分图最大 k 权匹配](https://leetcode.cn/problems/maximum-value-sum-by-placing-three-rooks-ii/solutions/4036466/xiao-bai-si-lu-er-fen-tu-pi-pei-fei-yong-nmi3/)
       - [带权二分图最小边覆盖](https://leetcode.cn/problems/minimum-cost-to-connect-two-groups-of-points/solutions/4037471/xiao-bai-si-lu-er-fen-tu-zui-xiao-bian-f-bbjr/)
     - 有源汇上下界最大流
-  - LCA 最近公共祖先
-    - [树上倍增](https://github.com/Youyu-eyes/algorithm_go/blob/master/graph/lca.go)
+  - 树上问题
+    - LCA 最近公共祖先
+      - [树上倍增](https://github.com/Youyu-eyes/algorithm_go/blob/master/graph/lca.go)
     - 树链剖分
       - 重链剖分
       - 长链剖分
-  - [DFS 时间戳](https://github.com/Youyu-eyes/algorithm_go/blob/master/graph/dfs_time_stamp.go)
+    - [DFS 时间戳](https://github.com/Youyu-eyes/algorithm_go/blob/master/graph/dfs_time_stamp.go)
+    - 树上启发式合并
 
 - [字符串算法](https://github.com/Youyu-eyes/algorithm_go/tree/master/string)
   - [KMP 算法](https://github.com/Youyu-eyes/algorithm_go/blob/master/string/kmp.go)
