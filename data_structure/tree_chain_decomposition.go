@@ -23,7 +23,7 @@ func (*tree) heavyLightDecomposition(root int, g [][]int, vals []int) {
 		nodes[u] = node{depth: dep, size: size, hson: hson, fa: fa}
 		return size
 	}
-	build(0, -1, 0)
+	build(root, -1, 0)
 
 	dfn := 0
 	var markTop func(int, int)
@@ -41,6 +41,7 @@ func (*tree) heavyLightDecomposition(root int, g [][]int, vals []int) {
 			}
 		}
 	}
+	markTop(root, root)
 
 	dfnVals := make([]int, n)
 	for i, x := range vals {
