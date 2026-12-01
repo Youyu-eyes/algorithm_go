@@ -53,7 +53,7 @@ func (*tree) heavyLightDecomposition(root int, g [][]int, vals []int) {
 		ou, ov := nodes[u], nodes[v]
 		for ; ou.top != ov.top; ou, ov = nodes[u], nodes[v] {
 			topu, topv := nodes[ou.top], nodes[ov.top]
-			if ou.depth < ov.depth {
+			if topu.depth < topv.depth {
 				ou, ov = ov, ou
 				u, v = v, u
 				topu, topv = topv, topu
