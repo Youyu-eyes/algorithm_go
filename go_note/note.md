@@ -66,11 +66,14 @@ $$
 $$
 
 相当于分组循环去重
-`slices.IsSorted(arr) -> bool` 表示 $arr$ 是否有序
+`slices.IsSorted(arr) -> bool`：表示 $arr$ 是否有序
 
-`maps.Copy(a, b)` 表示对将 $b$ 哈希表复制给 $a$
+`slices.Sort(arr)`：将 $arr$ 排序，无返回值
+`slices.Reverse(arr[:k])`：将 $arr[:k]$ 的元素取反，无返回值
 
-`delete(map, k)` 表示哈希表删除键为 $k$ 的键值对
+`maps.Copy(a, b)`：表示对将 $b$ 哈希表复制给 $a$
+
+`delete(map, k)`：表示哈希表删除键为 $k$ 的键值对
 
 没有排列和组合库函数，见 leetcode 母题
 - [46.全排列](https://leetcode.cn/problems/permutations/description/?envType=problem-list-v2&envId=HUyjbQzI)
@@ -153,6 +156,8 @@ case 'B':
 `strings.Split(string, string) -> []string`：将一个字符串按照指定的字符串划分，如果指定 `" "`，中间多个空格 **不会** 自动忽略
 
 `strings.Contains(a, b string) -> bool`：判断 $a$ 中是否包含 $b$
+
+`strings.Join([]string, string) -> string`：每个元素之间用给定 string 隔开
 
 ## 类型区别
 ``` go
