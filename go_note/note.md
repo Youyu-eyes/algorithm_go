@@ -208,9 +208,13 @@ func init() { debug.SetGCPercent(-1) }
 # todo 模板题
 [（洛谷）2026联合省选·模板题](https://www.luogu.com.cn/contest/312809#problems)
 
-AC自动机（doing）
+doing：[codeforces 1600-1800 构造题](https://codeforces.com/problemset?order=BY_SOLVED_DESC&tags=constructive+algorithms%2C1600-1800)
+
+AC自动机（to review）
 
 树链剖分
+- 重链剖分（done）（洛谷题单过于板子的题留着复习板子使用）
+- 长链剖分
 logtrick
 
 后缀数组
