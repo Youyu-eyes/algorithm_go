@@ -159,6 +159,18 @@ case 'B':
 
 `strings.Join([]string, string) -> string`：每个元素之间用给定 string 隔开
 
+```go
+var ans strings.Builder
+ans.Grow(n)  // 预分配内存
+ans.Cap()  // 容量
+ans.Len()  // 实际长度
+ans.Write(t)  // t: []byte
+ans.WriteByte(byte(i+'a'))
+ans.WriteRune(rune(i+'a'))
+ans.WriteString(s)  // s: string
+ans.string()
+```
+
 ## 类型区别
 ``` go
 for _, c := range s {
