@@ -168,7 +168,7 @@ ans.Write(t)  // t: []byte
 ans.WriteByte(byte(i+'a'))
 ans.WriteRune(rune(i+'a'))
 ans.WriteString(s)  // s: string
-ans.string()
+ans.String()
 ```
 
 ## 类型区别
