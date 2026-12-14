@@ -22,6 +22,8 @@
 |```|代码块|
 
 ## LaTex
+[KaTex](https://katex.org/docs/supported.html)
+
 markdown 中插入数学公式
 
 行内语法 \$ + 公式 + \$\
