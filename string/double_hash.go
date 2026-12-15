@@ -14,6 +14,9 @@ const (
 type doubleHash struct {
 	pref1, pref2 []int
 	pow1, pow2   []int
+
+	arr     []int
+	allHash hashVal
 }
 
 type hashVal struct {
@@ -21,12 +24,8 @@ type hashVal struct {
 	h2 int
 }
 
-// 字符串双哈希模板
-// 支持 int，byte，rune 类型
-// O(1) 时间返回任意子数组的双哈希值 hashVal
-
-// 可以用于判断两个不同字符串的子串是否相等
-
+// 初始化双哈希
+// O(n)
 func newDoubleHash[T integerHash](arr []T) *doubleHash {
 	n := len(arr)
 	h := &doubleHash{
@@ -34,17 +33,24 @@ func newDoubleHash[T integerHash](arr []T) *doubleHash {
 		pref2: make([]int, n+1),
 		pow1:  make([]int, n+1),
 		pow2:  make([]int, n+1),
+		arr:   make([]int, n),
 	}
 	h.pow1[0], h.pow2[0] = 1, 1
 
 	for i, val := range arr {
 		v := int(val)
+		h.arr[i] = v
 
 		h.pow1[i+1] = h.pow1[i] * base1 % mod1
 		h.pow2[i+1] = h.pow2[i] * base2 % mod2
 
 		h.pref1[i+1] = (h.pref1[i]*base1 + v) % mod1
 		h.pref2[i+1] = (h.pref2[i]*base2 + v) % mod2
+	}
+
+	h.allHash = hashVal{
+		h.pref1[n],
+		h.pref2[n],
 	}
 	return h
 }
@@ -66,6 +72,28 @@ func (h *doubleHash) getHash(l, r int) hashVal {
 	}
 	
 	return hashVal{hash1, hash2}
+}
+
+// 单点修改：arr[i] = x
+// O(1)
+// 注意只能修改后只能查询整个数组的哈希值
+// 如果需要查询子串哈希值，需要线段树维护多项式哈希
+func (h *doubleHash) update(i, x int) {
+	old := h.arr[i]
+	delta := x - old
+	k := len(h.arr) - 1 - i
+
+	h.allHash.h1 = (h.allHash.h1 + delta*h.pow1[k]) % mod1
+	h.allHash.h2 = (h.allHash.h2 + delta*h.pow2[k]) % mod2
+
+	if h.allHash.h1 < 0 {
+		h.allHash.h1 += mod1
+	}
+	if h.allHash.h2 < 0 {
+		h.allHash.h2 += mod2
+	}
+
+	h.arr[i] = x
 }
 
 // compareSubstrings 比较 arr[l1: r1+1] 和 arr[l2: r2+1] 的字典序
