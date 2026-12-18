@@ -191,11 +191,16 @@ codeforces 题单 与 Python/C++ 部分模板见 [codeforces-classification](htt
 - [数学](https://github.com/Youyu-eyes/algorithm_go/blob/master/math/math.go)
   - [模运算的世界](https://leetcode.cn/discuss/post/3584387/fen-xiang-gun-mo-yun-suan-de-shi-jie-dan-7xgu/)
   - 预处理
-    - 素数（埃氏筛）
+    - 素数
+      - 埃氏筛
+      - 欧拉筛（线性筛）
     - 质因数分解
+      - 只求种类
+      - 求种类和对应指数
+      - 求指数和
     - 因子
     - 阶乘及逆元
-  - 质数判别
+  - 素数判别
   - 离散化
   - 二维凸包
   - 矩阵乘法
