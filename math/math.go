@@ -6,32 +6,26 @@ import (
 )
 
 const (
-	MOD    = 1_000_000_007
-	inf    = 1 << 60
-	MX     = 1_000_001   // 根据题目调整大小
+	MOD = 1_000_000_007
+	inf = 1 << 60
+	MX  = 1_000_001   // 根据题目调整大小
 )
 
 var (
-	isPrime []bool
-	primes     []int
-	lpf        []int
-	divisors   [][]int
+	isPrime      []bool
+	primes       []int
+	lpf          []int
+	omega        []int
+	divisors     [][]int
 	primeFactors [][]int
-	F          []int
-	INV_F      []int
-	palindromes []int
+	F            []int
+	INV_F        []int
+	palindromes  []int
 )
 
 func init() {
-	// 0. 初始化
-	isPrime = make([]bool, MX)
-	lpf = make([]int, MX)
-	divisors = make([][]int, MX)
-	primeFactors = make([][]int, MX)
-	F = make([]int, MX)
-	INV_F = make([]int, MX)
-
 	// 1. 埃氏筛
+	isPrime = make([]bool, MX)
 	for i := range isPrime {
 		isPrime[i] = true
 	}
@@ -45,7 +39,29 @@ func init() {
 		}
 	}
 
+	// 1.1 欧拉筛（线性筛）+ x 的质因数指数和
+	isPrime = make([]bool, MX)
+	lpf = make([]int, MX)
+	omega = make([]int, MX)
+	for i := 2; i < MX; i++ {
+		if lpf[i] == 0 {
+			lpf[i] = i
+			isPrime[i] = true
+			primes = append(primes, i)
+			omega[i] = 1
+		}
+		for _, p := range primes {
+			if p > lpf[i] && i*p > MX {
+				break
+			}
+			lpf[i*p] = p
+			omega[i*p] = omega[i] + 1
+		}
+	}
+
 	// 2. 质因数分解 (LPF) 预处理
+	//    或 欧拉筛 做法
+	lpf = make([]int, MX)
 	for i := 2; i < MX; i++ {
 		if lpf[i] == 0 { // i 是质数
 			for j := i; j < MX; j += i {
@@ -57,6 +73,7 @@ func init() {
 	}
 
 	// 3. 预处理因子
+	divisors = make([][]int, MX)
 	for i := 1; i < MX; i++ {
 		for j := i; j < MX; j += i { // 枚举 i 的倍数 j
 			divisors[j] = append(divisors[j], i) // i 是 j 的因子
@@ -64,6 +81,7 @@ func init() {
 	}
 
 	// 3.1 预处理质因子
+	primeFactors = make([][]int, MX)
 	for i := 2; i < MX; i++ {
 		if primeFactors[i] == nil { // i 是质数
 			for j := i; j < MX; j += i { // i 的倍数 j 有质因子 i
@@ -73,6 +91,8 @@ func init() {
 	}
 
 	// 4. 预处理阶乘及逆元
+	F = make([]int, MX)
+	INV_F = make([]int, MX)
 	F[0] = 1
 	for i := 1; i < MX; i++ {
 		F[i] = F[i-1] * i % MOD
