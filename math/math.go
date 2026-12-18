@@ -50,7 +50,7 @@ func init() {
 			omega[i] = 1
 		}
 		for _, p := range primes {
-			if p > lpf[i] || i*p > MX {
+			if p > lpf[i] || i*p >= MX {
 				break
 			}
 			lpf[i*p] = p
