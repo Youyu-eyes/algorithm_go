@@ -40,13 +40,12 @@ func init() {
 	}
 
 	// 1.1 欧拉筛（线性筛）+ x 的质因数指数和
-	isPrime = make([]bool, MX)
+	// 用 lpf[x] = 0 当作 isPrime[x] = true
 	lpf = make([]int, MX)
 	omega = make([]int, MX)
 	for i := 2; i < MX; i++ {
 		if lpf[i] == 0 {
 			lpf[i] = i
-			isPrime[i] = true
 			primes = append(primes, i)
 			omega[i] = 1
 		}
