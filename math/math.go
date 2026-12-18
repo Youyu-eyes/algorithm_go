@@ -40,7 +40,7 @@ func init() {
 	}
 
 	// 1.1 欧拉筛（线性筛）+ x 的质因数指数和
-	// 用 lpf[x] = 0 当作 isPrime[x] = true
+	// 用 lpf[x] = x 当作 isPrime[x] = true
 	lpf = make([]int, MX)
 	omega = make([]int, MX)
 	for i := 2; i < MX; i++ {
