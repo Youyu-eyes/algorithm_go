@@ -193,7 +193,7 @@ codeforces 题单 与 Python/C++ 部分模板见 [codeforces-classification](htt
   - 预处理
     - 素数
       - 埃氏筛
-      - 欧拉筛（线性筛）
+      - [欧拉筛（线性筛）](https://leetcode.cn/problems/count-primes/solutions/4067716/xiao-bai-si-lu-mo-ban-jiang-jie-ou-la-sh-fe7t/)
     - 质因数分解
       - 只求种类
       - 求种类和对应指数
