@@ -69,3 +69,10 @@ $$
 \sum_{i = 0}^{k}\binom{n}{i}\binom{m}{k-i} = \binom{m + n}{k}
 $$
 [证明及推论](https://oi-wiki.org/math/combinatorics/vandermonde-convolution/)
+
+## Abel 求和公式
+分部积分法的离散形式
+
+[导入即证明](https://leetcode.cn/problems/minimum-cost-to-divide-array-into-subarrays/solutions/3633352/hua-fen-xing-dp-shi-zi-bian-xing-pythonj-cwi9/)
+
+对于形如 $\sum m\cdot(s[i]-s[j])$ 的可以用 $\sum s[n]-s[j]$ 代替，求和式子内部不同，但是求和结果一定相同
