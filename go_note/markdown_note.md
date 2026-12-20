@@ -79,6 +79,10 @@ markdown 中插入数学公式
 |\dots|横向省略（自动判断）|$\dots$|
 |\vdots|纵向省略|$\vdots$|
 |\ddots|斜右下省略|$\ddots$|
+|\bar{x}|平均值|$\bar{x}$|
+|\hat{x}|估计值|$\hat{x}$|
+|\vec{x}|向量|$\vec{x}$|
+|\overrightarrow{AB}|两点间向量|$\overrightarrow{AB}$|
 
 ## 箭头
 |代码|数学表达|符号|
@@ -138,12 +142,6 @@ markdown 中插入数学公式
 |\Sigma|大写|$\Sigma$|
 |\sigma|小写|$\sigma$|
 |\varphi|小写|$\varphi$|
-
-## 统计学
-|代码|意义|符号|
-|---|---|---|
-|\bar{x}|平均值|$\bar{x}$|
-|\hat{x}|估计值|$\hat{x}$|
 
 ## 其他
 |代码|意义|符号|
