@@ -148,7 +148,8 @@ case 'B':
 `strings.Repeat(a, n) -> string`：相当于 python 字符串乘法，生成长度为 $n$ 的 $a$ 字符串，注意 `"a"` 是 **string** 而非 **byte**
 `bytes.Repeat([]byte{'a'}, n)`：生成长度为 $n$ 的 $a$ byte 类型的切片
 
-`unicode.IsUpper(c)`：判断 `c` 是否为大写字母，注意 `c` 的数据类型是 `rune` 而非 `byte`
+`unicode.IsUpper(c rune)`：判断 `c` 是否为大写字母，注意 `c` 的数据类型是 `rune` 而非 `byte`
+`unicode.IsDight(c rune)`：判断 $c$ 是否为数字
 
 `string([]byte{}) -> string`：将 `byte` 切片转换成 `string`
 
