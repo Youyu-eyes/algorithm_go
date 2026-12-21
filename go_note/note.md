@@ -149,7 +149,7 @@ case 'B':
 `bytes.Repeat([]byte{'a'}, n)`：生成长度为 $n$ 的 $a$ byte 类型的切片
 
 `unicode.IsUpper(c rune)`：判断 `c` 是否为大写字母，注意 `c` 的数据类型是 `rune` 而非 `byte`
-`unicode.IsDight(c rune)`：判断 $c$ 是否为数字
+`unicode.IsDigit(c rune)`：判断 $c$ 是否为数字
 
 `string([]byte{}) -> string`：将 `byte` 切片转换成 `string`
 
