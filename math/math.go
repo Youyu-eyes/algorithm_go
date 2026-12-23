@@ -139,20 +139,20 @@ func isPrimeSqrt(n int) bool {
 	return n >= 2
 }
 
-type Pair struct {
+type primeFactor struct {
 	p, e int
 }
 
 // 质因数分解
-func primeFactorization(x int) []Pair {
-	var res []Pair
+func primeFactorization(x int) []primeFactor {
+	var res []primeFactor
 	for x > 1 {
 		p := lpf[x]
 		e := 1
 		for x /= p; x%p == 0; x /= p {
 			e++
 		}
-		res = append(res, Pair{p, e})
+		res = append(res, primeFactor{p, e})
 	}
 	return res
 }
