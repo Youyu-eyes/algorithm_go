@@ -26,8 +26,8 @@ func mo(a []int, queries [][]int) {
 	
 	ans := make([]int, m)
 	for qi := range m {
-		l, r := queries[qi][0], queries[qi][1] + 1
-		qs[qi] = query{l / B, l - 1, r, qi}
+		l, r := queries[qi][0], queries[qi][1]
+		qs[qi] = query{l / B, l - 1, r + 1, qi}
 	}
 
 	// 奇偶排序优化
@@ -104,16 +104,16 @@ func rollBackMo(a []int, queries [][]int) {
 	var res int
 	ans := make([]int, m)
 	for qi := range m {
-		l, r := queries[qi][0], queries[qi][1] + 1
+		l, r := queries[qi][0], queries[qi][1]
 
 		// 大区间离线
 		if r - l > B {
-			qs = append(qs, query{l / B, l - 1, r, qi})
+			qs = append(qs, query{l / B, l - 1, r + 1, qi})
 			continue
 		}
 
 		// 小区间暴力
-		for i := l; i < r; i++ {
+		for i := l; i <= r; i++ {
 
 		}
 	}
