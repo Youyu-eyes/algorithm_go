@@ -18,8 +18,8 @@ var (
 	omega        []int
 	divisors     [][]int
 	primeFactors [][]int
-	F            []int
-	INV_F        []int
+	fac          []int
+	invF        []int
 	palindromes  []int
 )
 
@@ -90,15 +90,15 @@ func init() {
 	}
 
 	// 4. 预处理阶乘及逆元
-	F = make([]int, MX)
-	INV_F = make([]int, MX)
-	F[0] = 1
+	fac = make([]int, MX)
+	invF = make([]int, MX)
+	fac[0] = 1
 	for i := 1; i < MX; i++ {
-		F[i] = F[i-1] * i % MOD
+		fac[i] = fac[i-1] * i % MOD
 	}
-	INV_F[MX-1] = qpow(F[MX-1], MOD-2)
+	invF[MX-1] = qpow(fac[MX-1], MOD-2)
 	for i := MX - 1; i > 0; i-- {
-		INV_F[i-1] = INV_F[i] * i % MOD
+		invF[i-1] = invF[i] * i % MOD
 	}
 
 	// 5. 预处理回文数
@@ -255,7 +255,7 @@ func comb(n, m int) int {
 	if m < 0 || m > n {
 		return 0
 	}
-	return F[n] * INV_F[m] % MOD * INV_F[n-m] % MOD
+	return fac[n] * invF[m] % MOD * invF[n-m] % MOD
 }
 
 // 返回第 n 个卡特兰数 (C_n) 模 MOD
@@ -264,7 +264,7 @@ func catalan(n int) int {
 		return 1
 	}
 	// C_n = C(2n, n) / (n+1)
-	C_2n_n := comb(2*n, n)
-	inv_n1 := qpow(n+1, MOD-2)
-	return C_2n_n * inv_n1 % MOD
+	C2nN := comb(2*n, n)
+	invN1 := qpow(n+1, MOD-2)
+	return C2nN * invN1 % MOD
 }
