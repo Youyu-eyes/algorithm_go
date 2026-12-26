@@ -76,3 +76,8 @@ $$
 [导入即证明](https://leetcode.cn/problems/minimum-cost-to-divide-array-into-subarrays/solutions/3633352/hua-fen-xing-dp-shi-zi-bian-xing-pythonj-cwi9/)
 
 对于形如 $\sum m\cdot(s[i]-s[j])$ 的可以用 $\sum s[n]-s[j]$ 代替，求和式子内部不同，但是求和结果一定相同
+
+## 逆序对
+**定理**：若原数组为 $[1,n]$ 的一个排列，则如果给定逆序对数组，则原数组固定。
+
+**使用**：如果我们能确定 $x[i]\in [0, i-1]$，则我们能构造出多少个 $x$ 数组（逆序对数组），就可以构造出多少原数组。
